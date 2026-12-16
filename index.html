@@ -525,17 +525,17 @@
     <section id="models">
       <h2>1. Which Plus model should you pick?</h2>
       <p>
-        Every Plus model reacts completely differently to rules. Here is the quick cheat sheet without the math:
+        Every Plus model reacts differently to heavy rulebooks. Quick note on sample size after feedback from FictionLab staff: our multi-turn sweep only averaged ~6 turns per model with an AI user and varying prompts, and Quasar / Oracle had much smaller deep rule-heavy sample sizes than Chimera (n=6 Oracle and n=14 Quasar in Phase 3 vs n=30 + 200+ multi-turn turns on Chimera). Treat these notes as what showed up in our rule-heavy setup rather than definitive overall model rankings:
       </p>
 
       <div class="model-grid">
         <div class="m-card best">
           <div class="m-head">
             <span class="m-name">Chimera (Long)</span>
-            <span class="badge ok">Best Overall</span>
+            <span class="badge ok">Best for Heavy Rules</span>
           </div>
           <p>
-            Follows instructions insanely well on big multi-character scenarios. Unguided, it loves cheesy binary phrasing ("not X, not Y", "either/or"). Once you ban those clichés and include worked examples, nothing beats it.
+            Follows instructions insanely well on big multi-character scenarios. Unguided, it loves cheesy binary phrasing ("not X, not Y", "either/or"). Once you ban those clichés and include worked examples, it held up best in our tests.
           </p>
         </div>
 
@@ -545,40 +545,40 @@
             <span class="badge ok">Fast Slice-of-Life</span>
           </div>
           <p>
-            Great if you prefer Ember's voice for quicker scenes, just add a "2-3 paragraphs, finish cleanly" rule so it stops cutting off mid-sentence. On Long, Ember tends to ignore negative bans and secrets.
+            Great if you prefer Ember's voice for quicker scenes, just add a "2-3 paragraphs, finish cleanly" rule so it wraps up inside the Medium length cap. On Long, Ember tended to ignore negative bans and secrets in our tests.
           </p>
         </div>
 
         <div class="m-card">
           <div class="m-head">
             <span class="m-name">Quasar (Long)</span>
-            <span class="badge warn">Fresh Chats Only</span>
+            <span class="badge warn">Small Sample</span>
           </div>
           <p>
-            Fun on fresh mystery or subtext under ~30 turns. Avoid it on 100+ turn saves because if weird wording or numbers sit in the recent messages, it gets stuck repeating them.
+            Did well on fresh subtext and short mystery probes (n=14 in Phase 3, 14 turns in the CSM sweep), though we did not stress-test it enough past 100+ turns to give a full long-save verdict.
           </p>
         </div>
 
         <div class="m-card">
           <div class="m-head">
             <span class="m-name">Oracle V3.0 (Long)</span>
-            <span class="badge bad">Fragile</span>
+            <span class="badge warn">Rule-Stack Sensitive</span>
           </div>
           <p>
-            Drops constraints or truncates early once you start stacking multiple pinned rules and strict cast boundaries.
+            On lighter baseline tests (Phase 2), Oracle actually beat Chimera (88.9% vs 77.8% pass). It only struggled in our small (n=6) heavy pinned-rule tests, where stacking strict rules triggered a repetition loop or "not X, it's Y" phrasing.
           </p>
         </div>
       </div>
     </section>
 
     <section id="limits">
-      <h2>2. Four Plus limitations you will run into</h2>
+      <h2>2. Four Plus behaviors you will run into</h2>
       <p>
-        Most annoying "the AI got dumb" moments aren't even prompt mistakes, they are just Plus backend limits showing up:
+        Most annoying "the AI got dumb" moments aren't even prompt mistakes, they are just how context, memory, and length settings behave on Plus:
       </p>
       <ul>
-        <li>Memory stops fitting around Turn 28 on active saves, and older chat messages start sliding out past Turn 40 to 60. Any formatting or strict POV rules sitting <em>only</em> in Custom Instructions will start fading late-game unless you pin them.</li>
-        <li>Chimera (Long) cuts off mid-word right around 2,400 characters if a heavy scene-transition turn runs too long. Telling Chimera to wrap replies inside ~1,200 to 1,900 characters (3 to 4 tight paragraphs) prevents this.</li>
+        <li>Chat history uses a continuous rolling window that starts sliding early in the chat (already moving by Turn 20 in our logs, not at a fixed Turn 40 to 60 cliff), and when stored memories pass the per-turn budget around Turn 28, memory isn't failing: the system simply switches to picking the most relevant memories each turn, as designed. Still, any strict POV or formatting rules sitting <em>only</em> in Custom Instructions will gradually drift as earlier turns roll out unless you pin them.</li>
+        <li>Replies share a server length cap around 2,400 characters (following your Response Length setting across models, not just Chimera). The live FictionLab app trims capped replies back to the last complete sentence so players never see mid-word cuts (mid-word cutoffs only showed up in raw script captures). Even so, telling the model to wrap replies inside ~1,200 to 1,900 characters (3 to 4 tight paragraphs) keeps scenes from getting their ending trimmed off.</li>
         <li>Banning "you dodge" doesn't stop "you walk." If you only ban combat/thought godmoding, Chimera obeys cleanly, then starts sneaking in movement POV ("you follow him", "you get in the car") past Turn 60. Include movement verbs in your POV ban.</li>
         <li>Your User Persona box never gets cut out of context. Unlike regular cards, your persona stays pinned at the very top on every single turn forever, making it the cleanest spot for your character's ability limits (just tell NPCs not to mind-read secrets written there).</li>
       </ul>
@@ -734,7 +734,7 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
         <summary>Proof 1: Model benchmark scores (214 baseline/tuned turns + 72-turn sweep)</summary>
         <div class="emp-inner">
           <p>
-            Tested across 214 graded turns (1.0-5.0 rubric covering character obedience, prose clichés, secrecy bounds, and truncation) plus a 12-run (72-turn) Chainsaw Man comparison sweep:
+            Tested across 128 Phase 2 baseline probes + 86 Phase 3 tuned probes (214 single-turn runs: n=30 Chimera, n=30 Ember Long, n=14 Quasar, n=6 Ember Medium, n=6 Oracle in Phase 3) plus a 12-run (72-turn, ~6 turns avg per job) Chainsaw Man sweep with an AI user. Note that the smaller sample sizes on Quasar and Oracle mean their scores are indicative of our rule-heavy rubric rather than definitive model rankings:
           </p>
           <div class="chart-box">
             <div class="chart-cap">Rubric scores (1.0 to 5.0) before vs. after guardrails</div>
@@ -799,7 +799,7 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
         <summary>Proof 2: 120-turn memory/drift telemetry &amp; 80-turn multi-cast results</summary>
         <div class="emp-inner">
           <p>
-            120-turn Chimera/long marathon (2,026.8s, 1,315 avg chars, 0 invented rank numbers, 1 truncation). Notice <code>Mem Fit</code> spilling after Turn 28 (<code>layerTokens['B']</code> hit 690/700) and <code>Transit POV</code> jumping past Turn 60 before we moved movement verbs into Pinned Rule #1:
+            120-turn Chimera/long marathon (2,026.8s, 1,315 avg chars, 0 invented rank numbers, 1 raw-stream length cap). Notice <code>Mem Fit</code> switching from fitting all memories to per-turn relevance selection around Turn 28 (working as designed), <code>Slice Start</code> already moving by Turn 20 (continuous rolling window), and <code>Transit POV</code> jumping past Turn 60 before we moved movement verbs into Pinned Rule #1:
           </p>
           <div class="table-wrap">
             <table>
@@ -828,7 +828,7 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
           </div>
 
           <p>
-            Post-patch 5 x 16 = 80 targeted turns (1,568.1s, 80/80 headers &amp; dialogue tags kept, 0/80 combat POV slips, 5/6 truncations hit the 2,399-2,400 char server wall before adding the 1,200-1,900c ceiling to CSM-Bench):
+            Post-patch 5 x 16 = 80 targeted turns (1,568.1s, 80/80 headers &amp; dialogue tags kept, 0/80 combat POV slips, 5/6 raw-stream length caps hit the 2,399-2,400 char server limit (which the live FictionLab UI trims back to the last complete sentence for players) before we added the 1,200-1,900c target to CSM-Bench):
           </p>
           <div class="table-wrap">
             <table>
@@ -1019,7 +1019,10 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
   </main>
 
   <footer class="wrap">
-    Notes compiled from real Plus test runs. Private room IDs, tokens, and personal chats left out.
+    <p>Notes compiled from Plus test runs. Private room IDs, tokens, and personal chats left out.</p>
+    <p style="margin-top: 10px; color: var(--muted);">
+      p.s (and my personal rubrics can be biased though i will try to be as neutral possible), as of today (12/16/2026), i wouldn't be able to conduct more tests to thoroughly test each model's performance further and how they fare post reinstatement of my account (a really dumb mistake i made) and i wouldn't wanna kick the hornets nest again. So hopefully you can still find this guide helpful.
+    </p>
   </footer>
 
   <script>
