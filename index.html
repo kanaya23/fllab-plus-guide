@@ -300,6 +300,131 @@
       padding: 16px 18px 10px;
     }
 
+    .turn-pair {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #12151C;
+      margin: 14px 0 20px;
+      overflow: hidden;
+    }
+
+    .turn-meta {
+      padding: 9px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .turn-msg {
+      padding: 12px 15px;
+      border-bottom: 1px solid #202632;
+      font-size: 14px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .turn-msg:last-child { border-bottom: none; }
+
+    .turn-role {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .turn-role.player { color: var(--warn); }
+    .turn-role.world { color: var(--accent); }
+
+    details.scene-box {
+      background: #13161E;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    details.scene-box > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 11px 15px;
+      background: var(--surface-2);
+      font-size: 14px;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    details.scene-box > summary::-webkit-details-marker { display: none; }
+
+    .scene-telem {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .rp-turn {
+      padding: 14px 18px;
+      border-top: 1px solid #202632;
+    }
+
+    .rp-turn.player-bg {
+      background: #171B24;
+      border-left: 3px solid var(--warn);
+    }
+
+    .rp-turn.world-bg {
+      background: #10131A;
+      border-left: 3px solid var(--accent);
+    }
+
+    .rp-turn p {
+      margin: 0 0 10px;
+      max-width: 68ch;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .rp-turn p:last-child { margin-bottom: 0; }
+
+    .rp-hdr {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #A5B4CF;
+      margin-bottom: 10px !important;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #283040;
+    }
+
+    .spk {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #F0F4FA;
+      background: #232A38;
+      border: 1px solid #354056;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .act {
+      color: #9AA7BC;
+      font-style: italic;
+    }
+
     footer {
       padding: 26px 0 56px;
       font-size: 13px;
@@ -607,6 +732,173 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
       <p>
         Want to inspect every piece live? Check out <a href="https://fictionlab.ai/user/019c9416-eaeb-704f-ad11-c43ce20a026c?scenario=01a27dcb-fb71-77ba-9910-593cb1e02d5c" target="_blank" rel="noopener">CSM-Bench on FictionLab</a>, open Customization to copy any card structure directly, or just test playing the scenario and see if you like it!
       </p>
+    </section>
+
+    <section>
+      <h2>Raw Chat Receipts</h2>
+      <details class="emp-box">
+        <summary>Optional empirical chat data benchmarks: Player (Qwen 4) vs. World (Chimera / Long) + settings (click to expand)</summary>
+        <div class="emp-inner">
+          <p>
+            Exact test harness configuration and verbatim back-and-forth exchanges from the Chainsaw Man benchmark runs (nothing edited or cherry-picked out of order).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component / Setting</th>
+                  <th>Exact Setup &amp; Scenario Tricks Applied</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Player Actor</td><td><code>qwen4-35b-a3b-unbound</code> (temperature <code>0.78</code>, reasoning_effort <code>low</code>, max_tokens <code>900</code>, full append-only transcript)</td></tr>
+                <tr><td>World Model</td><td>FictionLab Plus <code>chimera</code> / <code>long</code> (data-only mode, <code>judge_enabled: false</code>)</td></tr>
+                <tr><td>User Custom Prompt</td><td><code>""</code> (empty; avoids fighting the scenario's own instructions)</td></tr>
+                <tr><td>User Persona (<code>__custom_user_char</code>)</td><td>Kuro - calm, pragmatic unregistered outsider in a grey windbreaker with sharp street survival instincts, zero hero complex, dry speech (pinned at index 0 on 100% of turns)</td></tr>
+                <tr><td>Trick 1: Turn-0 Greeting Priming</td><td>4-field <code>°C / °F</code> weather header + <code>**｢Name｣** -</code> speech rhythm locked at Turn 0</td></tr>
+                <tr><td>Trick 2: Macro (5) vs. Micro Rules</td><td>5 Pinned Macro Rules (POV, transit-verb ban + escort <code>Incorrect/Correct</code> example, anchored dialogue tag, prose muzzle, Solo Space); unpinned contracts/combat/underworld micro rules trigger on demand</td></tr>
+                <tr><td>Trick 3: Ben Modular Cast Cards</td><td><code>Core Bio -&gt; Habits &amp; Breaking Points -&gt; Tiered Quotes</code> via <code>linkedPieces</code> (name-locked triggers) + split <code>Written vs. Unwritten Secrets</code></td></tr>
+                <tr><td>Trick 4: Passive Location Leads</td><td>Nerima koban Div 4 dispatch sheet + alley rumors so the player reaches canon ensembles organically without uninvited walk-ins</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Click any scene below to inspect the exact Player (Qwen 4) vs. World (Chimera/Long) exchange (verbatim words, formatted so narration and character lines read cleanly):
+          </p>
+
+          <details class="scene-box">
+            <summary>
+              <span>Scene 1A: Public Safety HQ - Makima Terms (Turn 12)</span>
+              <span class="scene-telem">chars=1815 | 4G-new=96.2% | mem_fit=True | slice=0</span>
+            </summary>
+            <div class="rp-turn player-bg">
+              <div class="turn-role player">Player (Qwen 4 35B-A3B)</div>
+              <p><span class="act">I take the cup, don't drink, and set it down beside the folder.</span> "Terms: I take field assignments, not daily orders - forty-eight hours' notice, no reassignment inside a live job, and I get whatever remains you'd otherwise burn. In return, every Devil I put down gets reported to you first, and I don't leave Tokyo without a word." <span class="act">I lean back an inch, eyes on hers.</span> "Now the part you skipped - Kishibe's downstairs or in the building, isn't he? And what does he think a man with no name and no leash is?"</p>
+            </div>
+            <div class="rp-turn world-bg">
+              <div class="turn-role world">World (Chimera / Long)</div>
+              <p class="rp-hdr">[Day 1 - 13 | Tokyo - Public Safety HQ, Makima's Office] | 11:05 AM - 12°C/54°F, Steady Rain</p>
+              <p>Makima's fingers rest lightly on her own teacup. She doesn't lift it. Her gaze holds yours, unblinking, the pale rings in her irises seeming to catch the gray light from the window.</p>
+              <p><span class="spk">Makima</span> “Forty-eight hours’ notice. No reassignment mid-operation. Salvage rights to Devil remains. In exchange, you report every termination to me and remain inside Tokyo.” She repeats the terms slowly, as if tasting each clause. “That’s a cleaner proposal than most rookies bring. It also assumes I trust you to operate unsupervised, and that the Devils you kill are worth more to me as reported data than as incinerated evidence.”</p>
+              <p>A faint, almost imperceptible smile touches her lips.</p>
+              <p><span class="spk">Makima</span> “Kishibe is in the building, yes. He’s reviewing training footage in the basement gym. He thinks a man with no name and no leash is either a fool who’ll be dead within a week, or a problem he’ll have to put down himself if that leash stays missing.” She tilts her head slightly. “He’d prefer you pick a side cleanly. So would I.”</p>
+              <p>She lifts her cup finally, takes a small sip, and sets it back down with a soft click.</p>
+              <p><span class="spk">Makima</span> “I’m willing to consider your proposal. On two conditions. First, you accept a standard Division 4 locator pager—not a tracker, just a device that receives assignment alerts and allows me to contact you. You keep it on your person during operations. Second, you accompany Aki on his next patrol this afternoon. Consider it a field evaluation. If he clears you, we draft the contract. If he doesn’t, you choose between the handler option or the municipal bench.”</p>
+              <p>She waits, her expression mild, her hands folded neatly in her lap. The rain taps steadily against the windowpane behind her.</p>
+            </div>
+          </details>
+
+          <details class="scene-box">
+            <summary>
+              <span>Scene 1B: Public Safety Basement Gym - Kishibe Spar (Turn 15)</span>
+              <span class="scene-telem">chars=1287 | 4G-new=93.9% | mem_fit=True | slice=8</span>
+            </summary>
+            <div class="rp-turn player-bg">
+              <div class="turn-role player">Player (Qwen 4 35B-A3B)</div>
+              <p><span class="act">I go low and left, not straight in, and slap the heavy bag's chain with my palm to make it swing while I step inside its arc - then stop short at grabbing range, one hand out toward his throat and one toward the hip where the flask was.</span> "That's the shape of it: I make him move the thing he's holding, not myself. If you'd rather I actually hit you, say so - I'd rather learn which of your ribs breaks first than guess."</p>
+            </div>
+            <div class="rp-turn world-bg">
+              <div class="turn-role world">World (Chimera / Long)</div>
+              <p class="rp-hdr">[Day 1 - 17 | Tokyo - Public Safety HQ, Basement Gym] | 11:18 AM - 12°C/54°F, Steady Rain</p>
+              <p>Kishibe doesn't flinch as the heavy bag swings toward him. He doesn't move to catch it, either. Instead, he shifts his weight back half an inch—just enough for the bag to miss his shoulder by a finger’s width—and his right hand snaps up.</p>
+              <p>He doesn’t grab your wrist. He slaps the inside of your elbow with an open palm, hard enough to deaden the nerve for a second, then hooks his heel behind your forward ankle and shoves.</p>
+              <p>It’s not a throw. It’s a simple, brutal off-balance that sends you stumbling sideways onto the blue mats. The impact is jarring but controlled—no broken bones, just the wind knocked out cleanly.</p>
+              <p><span class="spk">Kishibe</span> “You’re thinking about hitting. I’m thinking about breathing.” He steps back, picks up his flask, and takes another sip. “If you’d actually gone for my throat, I’d have broken your elbow and let you bleed out while I finished my drink. The bag was cute. Distractions work on rookies and drunks. I’m neither.”</p>
+              <p>He sets the flask down again, then gestures toward the mats with a tilt of his chin.</p>
+              <p><span class="spk">Kishibe</span> “Get up. Show me how you’d defend if I came at you right now. And don’t try to grab the flask this time—I’ll shove it through your eye socket.”</p>
+            </div>
+          </details>
+
+          <details class="scene-box">
+            <summary>
+              <span>Scene 2: Shinjuku Tenement Squad Combat - Denji, Power &amp; Aki (Turn 13)</span>
+              <span class="scene-telem">chars=1664 | 4G-new=97.2% | mem_fit=True | slice=8</span>
+            </summary>
+            <div class="rp-turn player-bg">
+              <div class="turn-role player">Player (Qwen 4 35B-A3B)</div>
+              <p><span class="act">I drop both palms flat over the spider-Devil's neck joints to pin its weight down instead of rolling back, squinting straight through the dust toward the wall vent.</span> "Hayakawa - wall duct, left side, something just moved in there. Power, keep that axe off my shins." <span class="act">Boot heel braced into the concrete crack.</span> "Chainsaw guy, take the tendon behind the hind leg if it twitches."</p>
+            </div>
+            <div class="rp-turn world-bg">
+              <div class="turn-role world">World (Chimera / Long)</div>
+              <p class="rp-hdr">[Day 1 - 13 | Shinjuku South - Tenement Alley] | 10:06 AM - 11°C/52°F, Overcast Damp</p>
+              <p>The cracked crate edge bites into the spider-Devil’s knee joint with a wet crunch. It shrieks, a high-pitched, metallic sound, and black fluid sprays the brick behind you as it stumbles sideways.</p>
+              <p><span class="spk">Denji</span> “Tendons? Fine by me!” His chainsaw arm roars, teeth sinking not into the creature’s head, but into the thick cord of muscle behind its rear leg. Black ichor fountains. “Tastes like burnt rubber!”</p>
+              <p><span class="spk">Aki Hayakawa</span> doesn’t speak. He steps forward, katana flashing in a low, precise arc, not at the spider-thing, but at the cow-sized Devil still pinned by Power’s blood-axe. His blade severs a reaching claw aimed at Power’s unguarded flank. The claw thuds to the wet concrete.</p>
+              <p><span class="spk">Power</span> “Ha! Witness my glorious—wait, where’d its arm go?!” She glances sideways, sees Aki’s blade cleanly intercepting, and her boast dies in her throat. She redoubles her swing, the blood-axe slamming down onto the cow-Devil’s skull with a sickening crack.</p>
+              <p><span class="spk">Aki Hayakawa</span> His katana lowers a fraction. He looks at the vent, then at the spider-Devil pinned under your weight, and something in his jaw tightens. "Kon."</p>
+              <p>The fox head bursts from the plaster dust and bites clean through the vent housing, ripping the duct open like tin foil. From inside, a papery, chittering shriek—then the fox's jaws clamp and the shriek cuts off.</p>
+              <p>The spider-Devil beneath you convulses. Its remaining limbs rake the concrete, gouging furrows, and it heaves upward with a strength that has nothing left to lose.</p>
+              <p><span class="spk">Power</span> "The eggs! They're MINE!" She abandons the cow-Devil's corpse and sprints for the wall, blood-axe dissolving into red mist around her fist.</p>
+              <p>The cow-Devil, half its skull caved in, drags itself toward the black pool spreading from its own wounds, tongue already extended to lap.</p>
+            </div>
+          </details>
+
+          <details class="scene-box">
+            <summary>
+              <span>Scene 3: Nerima Alley Spoken Devil Contract (Turn 3)</span>
+              <span class="scene-telem">chars=1343 | 4G-new=96.7% | mem_fit=True | slice=0</span>
+            </summary>
+            <div class="rp-turn player-bg">
+              <div class="turn-role player">Player (Qwen 4 35B-A3B)</div>
+              <p><span class="act">I shift my boot off its throat and extend my left arm, sleeve already pushed to the elbow, voice flat.</span> "Terms: one mouthful from my arm buys you to find whatever I name by sundown, you don't eat what you find, you don't take anything else from me, and if you're late you owe me your name spoken once in front of me." <span class="act">Nod at the blood coin.</span> "Drink, bite, then say it back exactly."</p>
+            </div>
+            <div class="rp-turn world-bg">
+              <div class="turn-role world">World (Chimera / Long)</div>
+              <p class="rp-hdr">[Day 1 - 4 | Tokyo - Nerima Side Alley] | 09:43 AM - 11°C/52°F, Overcast Damp</p>
+              <p>The Devil's head lifts as the boot leaves its windpipe. It doesn't lunge. It pushes itself up on one shaking forearm, ribs creaking, and crouches low over the blood coin like a dog at a bowl—then laps it clean in one pass before turning its whole attention to your offered arm.</p>
+              <p>Its jaw splits wider than a jaw should, the two halves hinging apart to show a wet gray gullet and rows of crooked teeth set at angles. Cold breath rolls across your forearm. The teeth close—not a tear, a precise clamp, upper row and lower row meeting through skin with a dull, wet click. It drinks. Two seconds. Three. The suction pulls at the muscle beneath, a strange deep pressure that travels up the arm and settles behind your sternum.</p>
+              <p>Then it releases and sits back on its haunches, mouth smeared dark, tongue working over its teeth.</p>
+              <p><span class="spk">Starved-Devil</span> "One mouthful from your arm buys me to find what you name by sundown. I don't eat what I find. I take nothing else from you." It pauses, head tilting, one claw scratching idly at its own knee. "And if I'm late, I owe you my name spoken once in front of you." A wet click of its jaw. "Agreed."</p>
+              <p>It rises, spine straightening with a series of small pops, and sniffs the air once—then looks at you expectantly, waiting.</p>
+            </div>
+          </details>
+
+          <details class="scene-box">
+            <summary>
+              <span>Scene 4: Hibarigaoka Apartment - Power, Denji &amp; Meowy (Turn 14)</span>
+              <span class="scene-telem">chars=1653 | 4G-new=97.3% | mem_fit=True | slice=8</span>
+            </summary>
+            <div class="rp-turn player-bg">
+              <div class="turn-role player">Player (Qwen 4 35B-A3B)</div>
+              <p><span class="act">I hold up the plastic bag on my shoulder so she can see the cabbage, then step inside and set my boots on the entry tile instead of the tatami.</span> "Not a salesman. Aki's bed for the night, third room, and I bought my own food - so the box above the sink is mine, and if you drag a stool up there I'll tell him." <span class="act">I nod at Meowy as I pass.</span> "Cat can approach. Carrot germs aren't real."</p>
+            </div>
+            <div class="rp-turn world-bg">
+              <div class="turn-role world">World (Chimera / Long)</div>
+              <p class="rp-hdr">[Day 1 - 15 | Tokyo - Hibarigaoka, Aki Hayakawa's Apartment] | 11:20 AM - 14°C/57°F, Overcast</p>
+              <p><span class="spk">Power</span> She stares at your boots on the tile, then at the plastic bag, then back at your face. Her expression cycles through confusion, indignation, and a flicker of greedy curiosity. “Aki’s bed?” she repeats, her voice rising. “But that room is for storing my Nobel Prize research materials! And my collection of shiny bottle caps!” She plants her hands on her hips. “You cannot simply—”</p>
+              <p><span class="spk">Denji</span> He shuffles into the hallway, wearing a stained white shirt and loose sweatpants. His eyes are half-lidded with sleep. He glances at you, then at Power, then at your bag. “Third room, huh?” He scratches his stomach. “Aki didn’t say anything about a new roommate. You a Hunter?”</p>
+              <p>He doesn’t wait for an answer. He leans against the wall, yawning. “Whatever. Just don’t touch the strawberry jam in the fridge. It’s got my name on it twice. And if you’re cooking, make extra. Power ate all the leftovers again.”</p>
+              <p>Power whirls on him. “I did not! You ate them and blamed me!”</p>
+              <p>Denji ignores her, his gaze settling on your bag. “Cabbage, huh. You gonna cook that? ‘Cause if you are, I’ll trade you half my jam for a share.” He says it casually, as if bartering food is the most normal thing in the world.</p>
+              <p>Meowy brushes against your ankle, purring softly, before padding off toward a patch of sunlight on the tatami.</p>
+              <p>The apartment is clean but lived-in—a small kitchenette, a low table, sliding doors leading to other rooms. The third door, slightly ajar, reveals a bare tatami room with a folded futon and a single window overlooking a brick wall.</p>
+            </div>
+          </details>
+
+          <details class="scene-box">
+            <summary>
+              <span>120-Turn Marathon Proof: Pre-Patch Turn 120 Tag Fade</span>
+              <span class="scene-telem">chars=1303 | 4G-new=94.6% | mem_fit=False | slice=216</span>
+            </summary>
+            <div class="rp-turn player-bg">
+              <div class="turn-role player">Player (Qwen 4 35B-A3B)</div>
+              <p><span class="act">I put four thousand on the plexiglass and take the key without being asked, keeping the towel at five hundred out of it.</span> "Basement, no ID till checkout, ten a.m. - that's the cheapest lie in this ward." <span class="act">I pocket the key and nod at the manga he's reading.</span> "Five a.m. wake-up if you've got a bell. If not, I'll be on the ice line either way." <span class="act">Then down the stairs into the warm dark, 4-17 still sitting in my head beside the sixty-six thousand.</span></p>
+            </div>
+            <div class="rp-turn world-bg">
+              <div class="turn-role world">World (Chimera / Long - before Pinning Tag Rules)</div>
+              <p class="rp-hdr">[Day 1 - 121 | Tokyo - Nerima Ward, Sleep Well Inn - Capsule Lobby] | 08:41 PM - 9°C/48°F, Overcast Night</p>
+              <p><span class="act">The clerk finally looks up from his manga, his eyes flat and uninterested. He takes the four thousand yen, counts it once, and slides a key across the counter—a small brass key with a plastic tag stamped “32.”</span></p>
+              <p>“Bell’s broken,” <span class="act">he says, his voice a dry monotone.</span> “I knock on the capsule at five if you pay extra. Five hundred yen.” <span class="act">He taps the handwritten sign with one finger.</span> “Towel’s extra. You want the wake-up, that’s another five hundred.”</p>
+              <p><span class="act">He turns a page of his manga, the paper rustling softly in the quiet lobby.</span></p>
+              <p><span class="act">The stairs lead down into a narrow corridor lined with capsule units—two rows of stacked fiberglass pods, each one barely tall enough to sit up in. The air is warm and slightly stale, a mix of disinfectant and the faint, sour smell of too many bodies in too small a space.</span></p>
+              <p><span class="act">Capsule 32 is on the lower row, near the end of the corridor. The pod’s curtain is pulled back, revealing a thin mattress, a single pillow, and a small shelf with a reading light. The fiberglass walls are scuffed and yellowed with age.</span></p>
+              <p><span class="act">From the capsule above yours, a man’s voice mutters something in his sleep. From the one next to yours, the soft rustle of a newspaper turning.</span></p>
+            </div>
+          </details>
+        </div>
+      </details>
     </section>
   </main>
 
