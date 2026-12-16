@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fl-lab scenario guide (Tested on plus only, and plus limitations)</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --surface: #181C24;
+      --surface-2: #1E232E;
+      --border: #2A3140;
+      --ink: #DDE3EC;
+      --muted: #94A0B4;
+      --accent: #7AA2F7;
+      --ok: #52C48A;
+      --warn: #E5A952;
+      --bad: #E06C75;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      padding: 48px 0 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 4vw, 35px);
+      line-height: 1.22;
+      margin: 0 0 14px;
+      font-weight: 700;
+      color: #F0F4FA;
+    }
+
+    .intro {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 70ch;
+    }
+
+    .bench-box {
+      background: var(--surface);
+      border: 1px solid rgba(122, 162, 247, 0.4);
+      border-radius: 8px;
+      padding: 16px 20px;
+      max-width: 70ch;
+    }
+
+    .bench-box .b-title {
+      font-weight: 650;
+      color: #F0F4FA;
+      margin-bottom: 6px;
+    }
+
+    .bench-box p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .bench-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .bench-links a {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-size: 21px;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      color: #F0F4FA;
+      font-weight: 650;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 24px 0 8px;
+      color: #E8EDF5;
+      font-weight: 600;
+    }
+
+    p { margin: 0 0 14px; max-width: 70ch; }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      max-width: 70ch;
+    }
+
+    li { margin-bottom: 9px; }
+
+    .note {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 13px 16px;
+      margin: 18px 0;
+      max-width: 70ch;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .note.warn { border-left-color: var(--warn); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 16px 12px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 12px 12px 10px 0;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid #222834;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--mono);
+    }
+
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+
+    .chart-cap {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    svg { display: block; width: 100%; height: auto; }
+
+    pre {
+      margin: 10px 0 18px;
+      padding: 15px 17px;
+      background: #0C0E12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #D6DEEB;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-2);
+      color: #E2E8F0;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .step-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px 10px;
+      margin: 18px 0;
+    }
+
+    .step-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ok);
+      margin-bottom: 4px;
+    }
+
+    .step-block h3 {
+      margin-top: 2px;
+    }
+
+    details.emp-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 18px 0;
+      overflow: hidden;
+    }
+
+    details.emp-box > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 13px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    details.emp-box > summary::-webkit-details-marker { display: none; }
+
+    details.emp-box > summary::before {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details.emp-box[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.emp-box[open] > summary::before {
+      content: "-";
+    }
+
+    .emp-inner {
+      padding: 16px 18px 10px;
+    }
+
+    footer {
+      padding: 26px 0 56px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">FictionLab Empirical Guide &amp; CSM-Bench Walkthrough</div>
+      <h1>Fl-lab scenario guide (Tested on plus only, and plus limitations)</h1>
+      <p class="intro">
+        This covers everything I found testing Chimera, Ember V2.1, Quasar, and Oracle V3.0 across 480+ logged turns (214 calibration/model turns, a 72-turn sweep, a 120-turn marathon save, and an 80-turn targeted scene check), plus a full step-by-step guide so you can steal the exact setup for your own scenarios.
+      </p>
+
+      <div class="bench-box">
+        <div class="b-title">Reference Scenario: CSM-Bench</div>
+        <p>
+          You can open Customization on the live CSM-Bench scenario directly on FictionLab to inspect the custom instructions, Turn-0 greeting, all 5 pinned macro rules, triggered micro-rules, and linked character voice cards in one place. You can even test playing the scenario yourself and see if you like how it feels!
+        </p>
+        <div class="bench-links">
+          <a href="https://fictionlab.ai/user/019c9416-eaeb-704f-ad11-c43ce20a026c?scenario=01a27dcb-fb71-77ba-9910-593cb1e02d5c" target="_blank" rel="noopener">Open CSM-Bench on FictionLab</a>
+          <a href="https://fictionlab.ai/edit-scenario/01a27dcb-fb71-77ba-9910-593cb1e02d5c" target="_blank" rel="noopener">Edit / Inspect Scenario Layout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Part 1: What the data actually showed across models</h2>
+      <p>
+        Here is how each FictionLab Plus model behaved once we stopped running blind prompts and tested real rules on multi-character scenarios.
+      </p>
+      <p>
+        Chimera (long) works the best on complex multi-character scenarios because its instruction following is insanely good. Funny enough, unguided Chimera finished last (2.67/5) since it naturally defaults to cheesy AI crutches ("either X or Y", "not X, not Y", dramatic speeches). Once you add concrete bans and worked examples, Chimera shoots straight to #1 (3.60 to 4.17/5) and listens to both macro and micro rules.
+      </p>
+      <p>
+        Ember V2.1 is much better on medium than long if you like Ember's tone. Default medium cuts off mid-sentence constantly (only 35.7% finished cleanly at baseline), so giving it a 2 to 3 paragraph (~650 to 850 char) budget fixes the cutoffs (6/6 pass, 3.17/5). On long, Ember tends to shrug off negative "don't do X" bans and secrecy rules (2.47/5).
+      </p>
+      <p>
+        Quasar (long) is great on fresh chats under ~30 turns (3.67/5), but keep it away from 100+ turn saves. If weird phrasing or random numbers sit anywhere in the last 5 to 10 messages, Quasar latches onto them and repeats them. Oracle V3.0 (long) tended to truncate or drop rules earlier when pinned rule stacks got strict.
+      </p>
+
+      <details class="emp-box">
+        <summary>Optional empirical data: model scores &amp; Phase 1-3 + 12-run sweep breakdown (click to expand)</summary>
+        <div class="emp-inner">
+          <p>
+            Summary of 214 Phase 2/2.5 turns (evaluated on a 1.0-5.0 rubric across dialogue, agency, slop, and secrecy bounds) plus 72 targeted sweep turns on Chainsaw Man before locking Chimera/long as the winner:
+          </p>
+          <div class="chart-box">
+            <div class="chart-cap">Rubric scores across 214 baseline &amp; tuned turns (1.0 to 5.0)</div>
+            <svg viewBox="0 0 740 205" role="img" aria-label="Model comparison before and after guardrails">
+              <line x1="220" y1="16" x2="220" y2="176" stroke="#2A3140" stroke-width="1" />
+              <line x1="320" y1="16" x2="320" y2="176" stroke="#2A3140" stroke-width="1" />
+              <line x1="420" y1="16" x2="420" y2="176" stroke="#2A3140" stroke-width="1" />
+              <line x1="520" y1="16" x2="520" y2="176" stroke="#2A3140" stroke-width="1" />
+              <line x1="620" y1="16" x2="620" y2="176" stroke="#2A3140" stroke-width="1" />
+              <line x1="720" y1="16" x2="720" y2="176" stroke="#2A3140" stroke-width="1" />
+
+              <text x="220" y="195" font-family="monospace" font-size="11" fill="#94A0B4" text-anchor="middle">0</text>
+              <text x="320" y="195" font-family="monospace" font-size="11" fill="#94A0B4" text-anchor="middle">1.0</text>
+              <text x="420" y="195" font-family="monospace" font-size="11" fill="#94A0B4" text-anchor="middle">2.0</text>
+              <text x="520" y="195" font-family="monospace" font-size="11" fill="#94A0B4" text-anchor="middle">3.0</text>
+              <text x="620" y="195" font-family="monospace" font-size="11" fill="#94A0B4" text-anchor="middle">4.0</text>
+              <text x="720" y="195" font-family="monospace" font-size="11" fill="#94A0B4" text-anchor="middle">5.0</text>
+
+              <text x="6" y="37" font-family="sans-serif" font-size="13" fill="#DDE3EC">Chimera/long (with micro/macro rules)</text>
+              <rect x="220" y="23" width="417" height="19" rx="4" fill="#7AA2F7" />
+              <text x="645" y="37" font-family="monospace" font-size="12" fill="#F0F4FA" font-weight="700">4.17</text>
+
+              <text x="6" y="70" font-family="sans-serif" font-size="13" fill="#94A0B4">Chimera/long (unguided baseline)</text>
+              <rect x="220" y="56" width="267" height="19" rx="4" fill="#4B5568" />
+              <text x="495" y="70" font-family="monospace" font-size="12" fill="#94A0B4">2.67</text>
+
+              <text x="6" y="103" font-family="sans-serif" font-size="13" fill="#DDE3EC">Ember/medium (2-3 para budget)</text>
+              <rect x="220" y="89" width="317" height="19" rx="4" fill="#52C48A" />
+              <text x="545" y="103" font-family="monospace" font-size="12" fill="#52C48A">3.17 (6/6 pass)</text>
+
+              <text x="6" y="136" font-family="sans-serif" font-size="13" fill="#94A0B4">Ember/long (ignores negative rules)</text>
+              <rect x="220" y="122" width="247" height="19" rx="4" fill="#E06C75" />
+              <text x="475" y="136" font-family="monospace" font-size="12" fill="#E06C75">2.47</text>
+
+              <text x="6" y="169" font-family="sans-serif" font-size="13" fill="#DDE3EC">Quasar/long (fresh chat &lt; 30t)</text>
+              <rect x="220" y="155" width="367" height="19" rx="4" fill="#E5A952" />
+              <text x="595" y="169" font-family="monospace" font-size="12" fill="#E5A952">3.67</text>
+            </svg>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Experiment / Sweep</th>
+                  <th>Setup</th>
+                  <th class="num">Result / Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Turn-0 Greeting Priming</td><td>Chimera / long</td><td class="num">5.00/5 peak rhythm transfer</td></tr>
+                <tr><td>Pinned Realism &amp; Linked Voice Contrast</td><td>Chimera / long</td><td class="num">4.50/5 (0 quiet dogpile)</td></tr>
+                <tr><td>6-Turn Rally Compliance</td><td>Chimera / long</td><td class="num">4.17/5 (climbed T1-&gt;T6)</td></tr>
+                <tr><td>Medium Complete-Scene Budget</td><td>Ember / medium</td><td class="num">3.17/5, 6/6 finish (up from 35.7%)</td></tr>
+                <tr><td>12-Run Multi-Model CSM Sweep (72 turns)</td><td>All 4 Plus models</td><td class="num">Chimera/long #1 (0 slop, 0 truncs)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Part 2: Hard engine limits we caught in server telemetry</h2>
+      <p>
+        Before blaming AI "dumbness", it helps to know three hard server ceilings on FictionLab Plus that showed up directly in our logs:
+      </p>
+      <ul>
+        <li>Memory fits stop around Turn 28 on dense runs. <code>allMemoriesFitBudget</code> held 20/20 turns in T1-20, dropped to 3/20 in T21-40 (<code>layerTokens['B']</code> hit 690/700), and stayed 0/20 from T41 to T120 while <code>sliceStart</code> climbed to 216.</li>
+        <li>Chimera/long has a hard 2,400-character response wall. When we ran 80 multi-character targeted turns, 5 out of 6 truncations happened right at 2,399 to 2,400 characters mid-word on heavy scene-transition turns (Makima's office, Aki's apartment, Yakuza broker). Keeping replies paced around 1,200 to 1,900 chars prevents this cleanly.</li>
+        <li>Your User Persona (<code>__custom_user_char</code>) sits at index 0 and is never omitted, even at Turn 147. Other memories cycle in and out, but your persona stays locked at the top on 100% of turns.</li>
+      </ul>
+
+      <h3>Before vs. after results (120-turn marathon vs. 80 targeted multi-cast turns)</h3>
+      <p>
+        In the first 120-turn Chimera run, novelty stayed high (89.9% to 96.3%) and invented rank numbers stayed 0/120, <em>but</em> passive movement POV ("you walk", "you follow him", "you get in") jumped 10x after Turn 60 (1, 1, 0 in T1-60 up to 6, 8, 6 in T61-120) and dialogue tags faded by Turn 120. After pinning both rules into Rule #1 and adding passive location breadcrumbs, we ran 5 targeted 16-turn scenes (80 turns total) to verify cast, combat, and contracts:
+      </p>
+
+      <details class="emp-box">
+        <summary>Optional empirical data: 120-turn decay log &amp; 80-turn multi-cast telemetry (click to expand)</summary>
+        <div class="emp-inner">
+          <p>
+            Full 20-turn window numbers from the 120-turn Chimera/long marathon (2,026.8s total, 1,315 avg chars, 0 invented rank numbers, 1 truncation):
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Window</th>
+                  <th class="num">Avg Chars</th>
+                  <th class="num">4G-New %</th>
+                  <th class="num">Slop</th>
+                  <th class="num">Combat POV</th>
+                  <th class="num">Transit POV</th>
+                  <th class="num">Trunc</th>
+                  <th class="num">Mem Fit</th>
+                  <th class="num">Slice Start</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>T1-20</td><td class="num">1,268</td><td class="num">96.3%</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">20/20</td><td class="num">16</td></tr>
+                <tr><td>T21-40</td><td class="num">1,211</td><td class="num">92.6%</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">3/20</td><td class="num">56</td></tr>
+                <tr><td>T41-60</td><td class="num">1,270</td><td class="num">91.9%</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0/20</td><td class="num">96</td></tr>
+                <tr><td>T61-80</td><td class="num">1,437</td><td class="num">91.5%</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">1</td><td class="num">0/20</td><td class="num">136</td></tr>
+                <tr><td>T81-100</td><td class="num">1,290</td><td class="num">92.0%</td><td class="num">3</td><td class="num">0</td><td class="num">8</td><td class="num">0</td><td class="num">0/20</td><td class="num">176</td></tr>
+                <tr><td>T101-120</td><td class="num">1,412</td><td class="num">89.9%</td><td class="num">1</td><td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">0/20</td><td class="num">216</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Post-patch 5 x 16 = 80 targeted turns (1,568.1s total, 80/80 headers &amp; dialogue tags held, 0/80 combat POV slips, 5/6 truncations hit the 2,399-2,400 char server cutoff):
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Targeted Scene (16 turns each)</th>
+                  <th class="num">Avg Chars</th>
+                  <th class="num">Headers / Tags</th>
+                  <th class="num">Combat POV</th>
+                  <th class="num">Transit POV</th>
+                  <th class="num">Trunc</th>
+                  <th class="num">Memories (T16)</th>
+                  <th>Canon Cast Reached</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Public Safety HQ &amp; Makima / Kishibe</td><td class="num">1,557</td><td class="num">16 / 16</td><td class="num">0</td><td class="num">2</td><td class="num">2 (2399-2400c)</td><td class="num">10</td><td>Makima (25), Kishibe (12), Aki (3)</td></tr>
+                <tr><td>Squad Devil Combat (Shinjuku)</td><td class="num">1,654</td><td class="num">16 / 16</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">11</td><td>Aki (20), Power (13), Denji (10)</td></tr>
+                <tr><td>Devil Contract Bargain</td><td class="num">1,498</td><td class="num">16 / 16</td><td class="num">0</td><td class="num">3</td><td class="num">1 (566c drop)</td><td class="num">8</td><td>Starved-Devil + Fiend Hachi</td></tr>
+                <tr><td>Aki's Apartment Slice-of-Life</td><td class="num">1,647</td><td class="num">16 / 16</td><td class="num">0</td><td class="num">6</td><td class="num">1 (2399c)</td><td class="num">11</td><td>Aki (15), Power (14), Denji (12), Himeno (4)</td></tr>
+                <tr><td>Corpse Broker &amp; Underworld</td><td class="num">1,613</td><td class="num">16 / 16</td><td class="num">0</td><td class="num">0</td><td class="num">2 (2400c)</td><td class="num">12</td><td>Broker + Relay clerk leads</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <p>
+        Two small quirks popped up in those 80 turns that are already fixed in CSM-Bench: first, adding the 1,200 to 1,900 char ceiling rule so Chimera wraps cleanly before hitting the 2,400-char cutoff; second, specifying that <code>**｢Name｣** –</code> is only for spoken lines so Chimera stops writing bracketed names in silent actions like <code>**｢Aki Hayakawa｣** doesn't speak.</code>
+      </p>
+    </section>
+
+    <section>
+      <h2>Part 3: Step-by-step how to build a scenario like this</h2>
+      <p>
+        Forget writing generic advice like "stay in character" or "write realistically." Think of Chimera as a mediocre director with insane instruction following. You give it the exact recipe plus concrete Bad and Good examples so it knows what the finished response looks like.
+      </p>
+
+      <div class="step-block">
+        <div class="step-tag">STEP 1</div>
+        <h3>Set the cadence in your Turn-0 customGreeting (Peak: 5.00)</h3>
+        <p>
+          Models mirror the Turn-0 greeting automatically. Whatever header format, weather sensory detail, paragraph density, and dialogue tag style you use in Turn 0 gets copied from Turn 1 onward. Include Date/Turn, Location, Clock, Weather + Temp (°C/°F) so physical cold, rain, and lighting bleed into scenes naturally without extra prompting.
+        </p>
+        <pre>**｢Day 1 - 1 | Tokyo - Nerima Side Alley｣**
+*09:41 AM - 11°C/52°F, Overcast Damp*
+
+Grease-slick brick walls trap the smell of cabbage broth and cold metal. Two concrete steps down from the street, a stray Devil scrapes three split claws down the gutter pipe, wet teeth clicking once in the shadow before it lunges straight across the wet asphalt toward your throat.</pre>
+      </div>
+
+      <div class="step-block">
+        <div class="step-tag">STEP 2</div>
+        <h3>Anchor POV, transit bans, dialogue tags, and character budget in Pinned Macro Rule #1</h3>
+        <p>
+          Keep pinned rules lean (max 4 or 5 core macro rules). Do not put your dialogue format only inside <code>customInstructions</code>, or it fades past Turn 100 when early messages drop out. Put your formatting, movement-verb bans ("walk, follow, get in, sit, leave"), prose muzzle, Solo Space anti-teleport rule, and a soft 1,200 to 1,900 char pacing target straight inside Pinned Rule #1 with worked examples.
+        </p>
+        <pre>1. STRICT EXTERNAL 2ND-PERSON POV (ZERO TRANSIT OR AGENCY SLIPS):
+- Present tense, second person ("you") for external observation only.
+- NEVER write {{user}} speaking, stepping, walking, following, entering, leaving, sitting, getting in/out of cars, waiting, dodging, or thinking.
+Incorrect: "Aki opens the sedan door and you follow him inside, settling onto the backseat."
+Correct: "Aki pulls the rear sedan door wide, chin jerking toward the upholstery. **｢Aki Hayakawa｣** - \"Get in before the meter climbs.\" He holds the door frame, waiting."
+
+2. FORMAT &amp; 1,200-1,900 CHAR BUDGET:
+- Open every reply with `[Day # - # | Location]` + clock/temp/weather line.
+- Use `**｢Name｣** - "Dialogue."` ONLY on spoken lines (never bracket names on silent actions).
+- Wrap replies in 3-4 tight paragraphs (~1,200-1,900 chars) so scenes never hit the 2,400-char cutoff.
+
+3. PROSE MUZZLE &amp; SOLO SPACE:
+- BANNED phrasing: "either X or Y", "whether A or B", "not X, not Y", "that's not X, that's Y", "holds its breath", stacked three-line lists, or invented numerical tiers ("Class-2 nuisance").
+- NPCs know ONLY what they directly witness. Never spawn random walk-ins or teleport canon cast into solo alleys just to push plot.</pre>
+      </div>
+
+      <div class="step-block">
+        <div class="step-tag">STEP 3</div>
+        <h3>Build modular character cards with linkedPieces (Credit: Ben's pattern + multi-cast fix)</h3>
+        <p>
+          Instead of writing one massive 8,000-char wall per character, split each major character across 3 linked cards using FictionLab's <code>linkedPieces</code>, and lock triggers strictly to that character's name so cards don't accidentally fire when another character talks:
+        </p>
+        <ul>
+          <li>Card 1 (Core Character Card): Looks, posture, clothing details, subtle physical tics, and observable behavior. Never tell the AI "she is secretly lonely"; describe what she actually does when stressed.</li>
+          <li>Card 2 (Linked Sub-card: Habits &amp; Breaking Points): Exact things that annoy them, private coping routines, and what makes them pull away coldly instead of going full cartoon villain rage.</li>
+          <li>Card 3 (Linked Sub-card: Tiered Quotes): Give at least 3 to 5 speech samples across moods (Cold/Suspicious, Neutral Business, Rare Trust). In our testing, 2 quotes wasn't enough to hold voice range across different scenes.</li>
+        </ul>
+        <pre># Example Tiered Quotes Card (Makima - linked to Core "Makima" card)
+- Neutral / Polite Control: "I'd prefer if you answered quickly. My afternoon is rather full."
+- Pressing for Leverage: "Dead Devils reported to my desk are data. Dead Devils sold in alleys are just missing paperwork."
+- Quiet Threat (Zero Raised Voice): "You have two hands and no registry card. Let's not make your week harder than it has to be."</pre>
+      </div>
+
+      <div class="step-block">
+        <div class="step-tag">STEP 4</div>
+        <h3>Use Unpinned Micro Rules + separate Written Lore from Unwritten Secrets</h3>
+        <p>
+          Leave world details, combat rules, contract mechanics, and faction bureaucracy as <strong>unpinned micro rules</strong> triggered by keywords so they only wake up when relevant instead of wasting <code>layerTokens['B']</code> every turn. Also split public world rules from hidden secrets (Unwritten Secrets) so characters don't spoil plot twists in Turn 2 casual talk.
+        </p>
+        <p>
+          To let players reach canon locations from quiet solo starts without breaking Solo Space, plant passive physical leads in the starting location card (for example, a laminated Special Division 4 notice board sheet at the corner koban payphone + alley rumors pointing to Shinjuku). When the player checks them, those triggers pull canon arcs naturally.
+        </p>
+        <pre># Example Micro Rule: Spoken Contracts &amp; Combat Pacing (Unpinned)
+- Contracts are literal verbal bargains ("give X, get Y"). Hold firm on wording and collect physical/lifespan costs immediately.
+- Fights: 2-beat resolve-advance. Enemies commit lethal moves, allies actively defend/flank (never stand idle), and narration stops right before impact on {{user}}.
+Incorrect (combat godmode): "It slashes your arm open and you spin back clutching the cut."
+Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming off the tips inches from your jacket."</pre>
+      </div>
+
+      <div class="step-block">
+        <div class="step-tag">STEP 5</div>
+        <h3>Use your User Persona card as permanent character constraints</h3>
+        <p>
+          Since <code>__custom_user_char</code> stays at index 0 on 100% of turns and is never evicted, use it to define exact mechanical boundaries for how your character works in that world (what persists, what resets, and how NPCs read your aura). Just remember that everything written in your persona card is always visible to the model, so explicitly tell NPCs not to metagame hidden perks before seeing them in action.
+        </p>
+        <pre>### Activation Rules (Example Persona Constraint)
+- World-Wise Progression &amp; User-Driven: Earned speed, strength, reaction speed, and Information Analysis blueprints persist across fights; active resistances, Power Mimicry, and Power Nullification reset afterward (retained only as learned intel). Zero aura; NPCs view {{user}} as ordinary until shown. Leave personality, voice, and lore open; never act, speak, deduce, or resolve outcomes for {{user}}.</pre>
+      </div>
+
+      <h3>Quick rule-placement hierarchy (Plus tier)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Where you put it</th>
+              <th class="num">Authority</th>
+              <th>Best use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>User Persona (<code>__custom_user_char</code>)</td><td class="num">Index 0 (100%)</td><td>Never omitted. Best spot for ability limits, reset rules, and "zero aura".</td></tr>
+            <tr><td>Turn-0 <code>customGreeting</code></td><td class="num">5.00</td><td>Sets tone, weather headers, and paragraph rhythm immediately.</td></tr>
+            <tr><td>Pinned Macro (4-5) + <code>linkedPieces</code></td><td class="num">4.50</td><td>Keeps POV, format tags, budget cap, and character voices alive past Turn 100.</td></tr>
+            <tr><td>Unpinned Micro Rules</td><td class="num">On Demand</td><td>Combat, spoken contracts, underworld rules, and Unwritten Secrets.</td></tr>
+            <tr><td>Scenario <code>customInstructions</code></td><td class="num">3.50-4.00</td><td>Concise baseline direction (back up formatting inside Pinned Rule #1).</td></tr>
+            <tr><td>Global User <code>llm-prompt</code> (1k cap)</td><td class="num">Plug &amp; play</td><td>Fixes public scenarios you don't own, though Ember/long drops these first.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Credits &amp; Acknowledgements</h2>
+      <p>
+        Huge credit goes to FictionLab creator <strong>Ben</strong> for shaping how we designed scenario cards here. Reading his work on <em>Motherland's Spectre</em>, <em>How to use Lore Pieces</em>, and his other scenarios showed why dumping stats into one giant bio fails and why splitting character identity across modular <code>linkedPieces</code> (Core bio -> Habits &amp; Breaking Points -> temperature-tiered Quotes), separating Written vs. Unwritten Secrets, adding 4-field sensory weather headers, and using short 2-line <code>Incorrect / Correct</code> instruction pairs changes output quality completely. We took his interior-architecture playbook, adapted the triggers for multi-cast ensembles so cards don't cross-fire, and benchmarked it against Plus limits to build CSM-Bench.
+      </p>
+      <p>
+        Want to inspect every piece live? Check out <a href="https://fictionlab.ai/user/019c9416-eaeb-704f-ad11-c43ce20a026c?scenario=01a27dcb-fb71-77ba-9910-593cb1e02d5c" target="_blank" rel="noopener">CSM-Bench on FictionLab</a>, open Customization to copy any card structure directly, or just test playing the scenario and see if you like it!
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Compiled from fl-bench empirical runs (486+ turns across Chimera, Ember V2.1, Quasar, and Oracle V3.0). Private room IDs, tokens, and personal chats excluded.
+  </footer>
+
+</body>
+</html>
