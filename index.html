@@ -504,7 +504,7 @@
 
   <header>
     <div class="wrap">
-      <div class="eyebrow">Tested strictly on FictionLab Plus</div>
+      <div class="eyebrow">Tested strictly on rule-heavy fictionlab scenario</div>
       <h1>Fl-lab scenario guide (Tested on plus only, and plus limitations)</h1>
 
       <div class="bench-box">
@@ -734,7 +734,7 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
         <summary>Proof 1: Model benchmark scores (214 baseline/tuned turns + 72-turn sweep)</summary>
         <div class="emp-inner">
           <p>
-            Tested across 128 Phase 2 baseline probes + 86 Phase 3 tuned probes (214 single-turn runs: n=30 Chimera, n=30 Ember Long, n=14 Quasar, n=6 Ember Medium, n=6 Oracle in Phase 3) plus a 12-run (72-turn, ~6 turns avg per job) Chainsaw Man sweep with an AI user. Note that the smaller sample sizes on Quasar and Oracle mean their scores are indicative of our rule-heavy rubric rather than definitive model rankings:
+            Tested across 128 Phase 2 baseline probes + 86 Phase 3 tuned probes (214 single-turn runs: n=30 Chimera, n=30 Ember Long, n=14 Quasar, n=6 Ember Medium, n=6 Oracle in Phase 3) plus a 12-run (72-turn, ~6 turns avg per job) Chainsaw Man sweep with an AI user. Note that the smaller sample sizes on Quasar and Oracle mean their scores are indicative of our rule-heavy rubric rather than definitive model rankings; the reason models with ~6-turn jobs were tested less was because they already started degrading under the rule-heavy scenario setup:
           </p>
           <div class="chart-box">
             <div class="chart-cap">Rubric scores (1.0 to 5.0) before vs. after guardrails</div>
