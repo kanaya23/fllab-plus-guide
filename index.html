@@ -535,7 +535,7 @@
             <span class="badge ok">Best for Heavy Rules</span>
           </div>
           <p>
-            Follows instructions insanely well on big multi-character scenarios. Unguided, it loves cheesy binary phrasing ("not X, not Y", "either/or"). Once you ban those clichés and include worked examples, it held up best in our tests.
+            Follows instructions insanely well on big multi-character scenarios. Unguided, it loves cheesy binary phrasing ("not X, not Y", "either/or"). Care though: because it obeys every rule so strictly, piling on rigid paragraph/char caps or over-broad bans will make it squeeze scenes too tight. Keep only the core guardrails plus worked examples.
           </p>
         </div>
 
@@ -578,7 +578,7 @@
       </p>
       <ul>
         <li>Chat history uses a continuous rolling window that starts sliding early in the chat (already moving by Turn 20 in our logs, not at a fixed Turn 40 to 60 cliff), and when stored memories pass the per-turn budget around Turn 28, memory isn't failing: the system simply switches to picking the most relevant memories each turn, as designed. Still, any strict POV or formatting rules sitting <em>only</em> in Custom Instructions will gradually drift as earlier turns roll out unless you pin them.</li>
-        <li>Replies share a server length cap around 2,400 characters (following your Response Length setting across models, not just Chimera). The live FictionLab app trims capped replies back to the last complete sentence so players never see mid-word cuts (mid-word cutoffs only showed up in raw script captures). Even so, telling the model to wrap replies inside ~1,200 to 1,900 characters (3 to 4 tight paragraphs) keeps scenes from getting their ending trimmed off.</li>
+        <li>Replies share a server length cap around 2,400 characters on Long (following your Response Length setting across models, not just Chimera). Because the live FictionLab app trims capped replies back to the last complete sentence for players anyway, do <strong>not</strong> force tight paragraph or character caps onto Chimera (Long)—it obeys strict word/paragraph caps so literally that scenes feel rushed. Let Long breathe and just exit scenes cleanly.</li>
         <li>Banning "you dodge" doesn't stop "you walk." If you only ban combat/thought godmoding, Chimera obeys cleanly, then starts sneaking in movement POV ("you follow him", "you get in the car") past Turn 60. Include movement verbs in your POV ban.</li>
         <li>Your User Persona box never gets cut out of context. Unlike regular cards, your persona stays pinned at the very top on every single turn forever, making it the cleanest spot for your character's ability limits (just tell NPCs not to mind-read secrets written there).</li>
       </ul>
@@ -609,7 +609,7 @@ Grease-slick brick walls trap the smell of cabbage broth and cold metal. Two con
         <div class="step-tag">STEP 2</div>
         <h3>Pin one strong core rule (keep pinned cards to 5 or less)</h3>
         <p>
-          Put your non-negotiables in Pinned Rule #1 so they never wash out at Turn 100+: external POV, movement-verb bans, spoken-only dialogue tags (so it doesn't bracket silent actions), the 1,200 to 1,900 char limit, anti-slop bans, and Solo Space (no random walk-in strangers forcing plot).
+          Put only your non-negotiables in Pinned Rule #1 so they hold past Turn 100+: external POV, movement-verb bans, spoken-only dialogue tags (so it doesn't bracket silent actions), anti-slop bans, and Solo Space (no random walk-in strangers forcing plot). Avoid tight paragraph/char quotas here on Long—Chimera obeys stacked mechanical caps so strictly that it compresses scenes.
         </p>
         <div class="code-wrap">
           <button class="copy-btn" data-copy>Copy</button>
@@ -619,10 +619,10 @@ Grease-slick brick walls trap the smell of cabbage broth and cold metal. Two con
 Incorrect: "Aki opens the sedan door and you follow him inside, settling onto the backseat."
 Correct: "Aki pulls the rear sedan door wide, chin jerking toward the upholstery. **｢Aki Hayakawa｣** - \"Get in before the meter climbs.\" He holds the door frame, waiting."
 
-2. FORMAT &amp; 1,200-1,900 CHAR BUDGET:
+2. FORMAT &amp; SCENE EXIT:
 - Open every reply with `[Day # - # | Location]` + time/weather line.
 - Use `**｢Name｣** - "Dialogue."` ONLY for spoken lines (never bracket names on silent actions).
-- Wrap replies in 3-4 crisp paragraphs (~1,200-1,900 chars total) so scenes never hit the 2,400-char server cutoff.
+- End scenes crisply on the action beat, line, or hook without rambling or polite wrap-ups.
 
 3. PROSE MUZZLE &amp; SOLO SPACE:
 - BANNED phrasing: "either X or Y", "whether A or B", "not X, not Y", "that's not X, that's Y", "holds its breath", stacked three-line lists, or invented numerical tiers ("Class-2 nuisance").
@@ -701,7 +701,7 @@ Correct: "Black claws whip sideways toward your ribs in a wet arc, wind humming 
           <tbody>
             <tr><td>User Persona Box</td><td>Stays 100% of turns forever</td><td>Your character's ability limits, resets, and "zero aura" rules.</td></tr>
             <tr><td>Turn-0 Greeting</td><td>Sets style instantly</td><td>Header layout, weather details, paragraph size, dialogue tags.</td></tr>
-            <tr><td>Pinned Macro Cards (4-5)</td><td>Holds past Turn 100+</td><td>Strict POV, movement bans, prose muzzle, 1,900c ceiling, Solo Space.</td></tr>
+            <tr><td>Pinned Macro Cards (4-5)</td><td>Holds past Turn 100+</td><td>Strict POV, movement bans, prose muzzle, dialogue tags, Solo Space.</td></tr>
             <tr><td>Linked Character Sub-cards</td><td>Fires cleanly with cast</td><td>Habits, breaking points, and 3+ mood-tiered speech quotes.</td></tr>
             <tr><td>Unpinned Micro Rules</td><td>Fires only when relevant</td><td>Contracts, combat details, faction rules, Unwritten Secrets.</td></tr>
             <tr><td>Custom Instructions</td><td>Fades late-game if unpinned</td><td>Short scenario overview (don't rely on it alone past Turn 100).</td></tr>
